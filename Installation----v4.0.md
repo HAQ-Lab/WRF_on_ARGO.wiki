@@ -6,6 +6,8 @@ Go to the [download site](https://www2.mmm.ucar.edu/wrf/users/download/get_sourc
 # Building libraries
 To install the necessary libraries, follow the instructions [here](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compilation_tutorial.php)
 
-# Configuring WRF
+# Building WRF
 Which configure option did we use?
 Which selection to compile for nesting?
+
+# Building WPS
