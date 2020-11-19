@@ -39,13 +39,9 @@ ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/link_grib.csh link_grib.csh
 ```
 3. Link the Vtable:
 ```
-mkdir ungrib
-cd ungrib
-mkdir Variable_Tables
-cd Variable_Tables
 ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
 ```
-4. Run the link_grib for each season, for example:
+4. Run the link_grib for each season. This will create many links in each seasonal directory (e.g., GRIBFILE.AAA).
 ```
 cd run_wint
 ../link_grib.csh merge/merged
