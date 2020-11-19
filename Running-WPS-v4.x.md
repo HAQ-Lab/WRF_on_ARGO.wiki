@@ -31,6 +31,8 @@ ncl util/plotgrids.ncl
 ## Downloading meteorology data
 Over America, we'll use NARR data: https://rda.ucar.edu/datasets/ds608.0/
 
+copy the directory structure for WRF data using rsync: `rsync -a --include '*/' --exclude '*' \projects\HAQ_LAB\WRF_inputs/NARR/2017 \projects\HAQ_LAB\WRF_inputs/NARR/YEAR`
+
 ●	Get account with ucar; register on their website and they’ll email you a password.
 ●	Select data from website:
 
