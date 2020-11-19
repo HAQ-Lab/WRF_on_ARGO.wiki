@@ -30,8 +30,10 @@ ncl util/plotgrids.ncl
 # Ungrib
 [Download the meteorological data.](https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
 
-In the download 
+In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (wint, spri, summ, and wint). You'll need to run ungrib in each directory.
+1. Navigate to your WRF run directory that houses the 4 seasonal directories
+2. Link in the group ungrib.exe executable:
+```
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
+```
 
-```
-pwd
-```
