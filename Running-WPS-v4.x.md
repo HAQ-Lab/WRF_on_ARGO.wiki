@@ -28,7 +28,7 @@ ncl util/plotgrids.ncl
 ```
 
 # Ungrib
-Be sure you have the correct meteorological data downloaded.
+Download the meteorological data.
 
 ```
 pwd
