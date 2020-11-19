@@ -34,8 +34,6 @@ interval_seconds = 10800,
 geog_data_path = '/projects/HAQ_LAB/WRF_inputs/WPS_GEOG'
 
 # Geogrid
-Follow steps [here](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/GEOGRID/index.php)
-
 ## View grid domain
 This doesn't work for me.
 ```
@@ -102,13 +100,19 @@ ln -sf ../namelist.wps_wint namelist.wps
 cd run_wint
 ./ungrib.exe  >&  ungrib_data.log
 ```
-    Check that `ungrib_data.log` says "SUCCESSFUL COMPLETION OF UNGRIB" near the bottom of the file. 
+Check that `ungrib_data.log` says "SUCCESSFUL COMPLETION OF UNGRIB" near the bottom of the file. 
 6. Clean up each directory:
 ```
 cd run_wint
 rm GRIBFILE*
 mkdir GRIBOUT
 mv FILE\:* GRIBOUT
+cd ..
 ```
 # Metgrid
-
+## Setup
+In each seasonal directory, perform the following:
+```
+cd run_wint
+ln  -s  /usr/local/packages/wps/3.3.1/pgi-11.8/bin/metgrid.exe  metgrid.exe
+```
