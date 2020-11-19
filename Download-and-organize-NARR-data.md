@@ -19,4 +19,5 @@ Over America, we'll use [NARR data](https://rda.ucar.edu/datasets/ds608.0/). It'
     mv old_file_name.csh getNARRYYYYMM.csh
     chmod 755 getNARRYYYYMM.csh
     ```
-
+3. Download the data by navigating to the `rawNARR` directory and running `./getNARRYYYYMM.csh YourPassword`, where `YourPassword` corresponds to your UCAR password.
+4. Untar the data using the `organize_NARR_tar.sh` script
