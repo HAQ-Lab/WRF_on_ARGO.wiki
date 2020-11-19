@@ -20,4 +20,6 @@ Over America, we'll use [NARR data](https://rda.ucar.edu/datasets/ds608.0/). It'
     chmod 755 getNARRYYYYMM.csh
     ```
 3. Download the data by navigating to the `rawNARR` directory and running `./getNARRYYYYMM.csh YourPassword`, where `YourPassword` corresponds to your UCAR password.
-4. Untar the data using the `organize_NARR_tar.sh` script
+4. Untar the data using the `organize_NARR_tar.sh` script saved in this repository. Save the file to your upper level YEAR directory (`/projects/HAQ_LAB/WRF_inputs/NARR/<YEAR>`) and edit the `work_dir` in the script. Run it using `./organize_NARR_tar.sh`
+
+You should end up with monthly directories full of the untarred raw files.
