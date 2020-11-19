@@ -32,9 +32,10 @@ ncl util/plotgrids.ncl
 
 In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (wint, spri, summ, and wint). You'll need to run ungrib in each directory.
 1. Navigate to your WRF run directory that houses the 4 seasonal directories
-2. Link in the group ungrib.exe executable:
+2. Link in the group ungrib.exe executable and link_grib script into each :
 ```
 ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/link_grib.csh link_grib.csh
 ```
 3. Link the Vtable:
 ```
@@ -44,3 +45,29 @@ mkdir Variable_Tables
 cd Variable_Tables
 ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
 ```
+4. Run the link_grib for each season, for example:
+```
+cd wint
+../link_grib.csh merge/merged
+cd ../spir
+../link_grib.csh merge/merged
+cd ../summ
+../link_grib.csh merge/merged
+cd ../fall
+../link_grib.csh merge/merged
+cd ..
+```
+5. Create a separate version of `namelist.wps` for each season, edit with the correct dates, and link to each directory. For example:
+```
+cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
+cp namelist.wps namelist.wps_wint
+vi namelist.wps_wint
+ln -sf namelist.wps_wint wint/namelist.wps
+```
+    The appropriate dates for each season are:
+    - wint = Jan (1/1-31), Feb (2/1-28 or 2/1-29), Mar (3/1-31)
+    - spri = Apr (4/1-30),  May(5/1-31), Jun (6/1-30)
+    - summ = Jul (7/1-31), Aug (8/1-31cd ), Sep (9/1-30)
+    - fall = Oct (10/1-31), Nov (11/1-30), Dec (12/1-31)
+
+
