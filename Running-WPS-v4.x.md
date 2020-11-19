@@ -32,16 +32,24 @@ ncl util/plotgrids.ncl
 
 In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (run_wint, run_spri, run_summ, and run_wint). You'll need to run ungrib in each directory.
 1. Navigate to your WRF run directory that houses the 4 seasonal directories
-2. Link in the group ungrib.exe executable and link_grib script into each :
+2. Link in the group ungrib.exe executable and Vtable into each seasonal directory and link link_grib.sh to the upper level:
 ```
-ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
 ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/link_grib.csh link_grib.csh
-```
-3. Link the Vtable:
-```
+cd run_wint
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
 ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
+cd ../run_spir
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
+ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
+cd ../run_summ
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
+ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
+cd ../run_fall
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
+ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
+cd ..
 ```
-4. Run the link_grib for each season. This will create many links in each seasonal directory (e.g., GRIBFILE.AAA).
+3. Run the link_grib for each season. This will create many links in each seasonal directory (e.g., GRIBFILE.AAA).
 ```
 cd run_wint
 ../link_grib.csh merge/merged
@@ -53,7 +61,7 @@ cd ../run_fall
 ../link_grib.csh merge/merged
 cd ..
 ```
-5. Create a separate version of `namelist.wps` for each season, edit with the correct dates, and link to each directory. For example:
+4. Create a separate version of `namelist.wps` for each season, edit with the correct dates, and link to each directory. For example:
 ```
 cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
 cp namelist.wps namelist.wps_wint
