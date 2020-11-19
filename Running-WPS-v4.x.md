@@ -36,4 +36,11 @@ In the download process, you will create a WRF run directory that houses the unt
 ```
 ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
 ```
-
+3. Link the Vtable:
+```
+mkdir ungrib
+cd ungrib
+mkdir Variable_Tables
+cd Variable_Tables
+ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
+```
