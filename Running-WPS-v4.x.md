@@ -58,7 +58,8 @@ cd ..
 cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
 cp namelist.wps namelist.wps_wint
 vi namelist.wps_wint
-ln -sf namelist.wps_wint run_wint/namelist.wps
+cd run_wint
+ln -sf ../namelist.wps_wint namelist.wps
 ```
     The appropriate dates for each season are:
     - wint = Jan (1/1-31), Feb (2/1-28 or 2/1-29), Mar (3/1-31)
