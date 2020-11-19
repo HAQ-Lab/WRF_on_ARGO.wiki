@@ -34,6 +34,10 @@ interval_seconds = 10800,
 ...
  geog_data_path = '/projects/HAQ_LAB/WRF_inputs/WPS_GEOG',
  opt_output_from_geogrid_path = ‘/projects/HAQ_LAB/lhennem/runWRF/2017’,
+...
+ prefix = 'GRIBOUT/NARR',
+...
+ fg_name = 'GRIBOUT/NARR'
 ```
 # Geogrid
 ## View grid domain
@@ -73,19 +77,7 @@ ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
 ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
 cd ..
 ```
-3. Run the link_grib for each season. This will create many links in each seasonal directory (e.g., GRIBFILE.AAA).
-```
-cd run_wint
-../link_grib.csh merge/merged
-cd ../run_spir
-../link_grib.csh merge/merged
-cd ../run_summ
-../link_grib.csh merge/merged
-cd ../run_fall
-../link_grib.csh merge/merged
-cd ..
-```
-4. Create a separate version of `namelist.wps` for each season, edit with the correct dates, and link to each directory. For example:
+3. Create a separate version of `namelist.wps` for each season, edit with the correct dates, and link to each directory. For example:
 ```
 cp namelist.wps namelist.wps_wint
 vi namelist.wps_wint
@@ -97,6 +89,22 @@ ln -sf ../namelist.wps_wint namelist.wps
     - spri = Apr (4/1-30),  May(5/1-31), Jun (6/1-30)
     - summ = Jul (7/1-31), Aug (8/1-31cd ), Sep (9/1-30)
     - fall = Oct (10/1-31), Nov (11/1-30), Dec (12/1-31)
+4. Run the link_grib for each season. This will create many links in each seasonal directory (e.g., GRIBFILE.AAA). In addition, create a directory called `GRIBOUT` that will house the ungribbed files.
+```
+cd run_wint
+../link_grib.csh merge/merged
+mkdir GRIBOUT
+cd ../run_spir
+../link_grib.csh merge/merged
+mkdir GRIBOUT
+cd ../run_summ
+../link_grib.csh merge/merged
+mkdir GRIBOUT
+cd ../run_fall
+../link_grib.csh merge/merged
+mkdir GRIBOUT
+cd ..
+```
 5. Run ungrib in each seasonal directory. For example:
 ```
 cd run_wint
@@ -107,8 +115,6 @@ Check that `ungrib_data.log` says "SUCCESSFUL COMPLETION OF UNGRIB" near the bot
 ```
 cd run_wint
 rm GRIBFILE*
-mkdir GRIBOUT
-mv FILE\:* GRIBOUT
 cd ..
 ```
 # Metgrid
@@ -118,10 +124,18 @@ In each seasonal directory, perform the following:
 cd run_wint
 ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/metgrid.exe  metgrid.exe
 ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/metgrid metgrid
-
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/geo_em.* .
+cd ..
 ```
-Next, run metgrid.
+## Run metgrid in each directory.
 ```
+cd run_wint
 ./metrid.exe
 ```
-
+Clean up
+```
+mkdir met_d01
+mv met_em.d01*.nc met_d01
+mkdir met_d02
+mv met_em.d02*.nc met_d02
+```
