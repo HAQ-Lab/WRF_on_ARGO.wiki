@@ -27,12 +27,14 @@ cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
 
 ## Edit namelist.wps
 To add: information on group grid domains
+```
 start_date = '2007-01-01_00:00:00', '2007-01-01_00:00:00', '2007-01-01_00:00:00',
 end_date   = '2007-12-31_21:00:00', '2007-12-31_21:00:00', '2007-12-31_21:00:00',
 interval_seconds = 10800,
 ...
-geog_data_path = '/projects/HAQ_LAB/WRF_inputs/WPS_GEOG'
-
+ geog_data_path = '/projects/HAQ_LAB/WRF_inputs/WPS_GEOG',
+ opt_output_from_geogrid_path = ‘/projects/HAQ_LAB/lhennem/runWRF/2017’,
+```
 # Geogrid
 ## View grid domain
 This doesn't work for me.
@@ -114,5 +116,12 @@ cd ..
 In each seasonal directory, perform the following:
 ```
 cd run_wint
-ln  -s  /usr/local/packages/wps/3.3.1/pgi-11.8/bin/metgrid.exe  metgrid.exe
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/metgrid.exe  metgrid.exe
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/metgrid metgrid
+
 ```
+Next, run metgrid.
+```
+./metrid.exe
+```
+
