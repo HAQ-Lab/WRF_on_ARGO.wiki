@@ -8,13 +8,13 @@ rsync -a --include '*/' --exclude '*' /projects/HAQ_LAB/WRF_inputs/NARR/2017 /pr
 
 # Step 2: download data
 Over America, we'll use [NARR data](https://rda.ucar.edu/datasets/ds608.0/). It's available from 1979-present every three hours in GRIB1 format. Here are the steps to download data:
-1) Get account with UCAR; register on their website and they’ll email you a password
-2) Select data from the website
-   a) Click `Data Access >> Web File Listing for regrouped 3-hourly files >> Complete File List`
-   b) Select appropriate Group ID
-   c) Select files you need
-   d) At the top of the page, select `Csh Download Script`, and save the script on ARGO to `/projects/HAQ_LAB/WRF_inputs/NARR/<YEAR>/rawNARR`
-   e) Rename the script and change permissions so it can be run: 
+1. Get account with UCAR; register on their website and they’ll email you a password
+2. Select data from the website
+   a. Click `Data Access >> Web File Listing for regrouped 3-hourly files >> Complete File List`
+   b. Select appropriate Group ID
+   c. Select files you need
+   d. At the top of the page, select `Csh Download Script`, and save the script on ARGO to `/projects/HAQ_LAB/WRF_inputs/NARR/<YEAR>/rawNARR`
+   e. Rename the script and change permissions so it can be run: 
    ```
    mv old_file_name.csh getNARRYYYYMM.csh
    chmod 755 getNARRYYYYMM.csh
