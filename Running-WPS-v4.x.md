@@ -74,5 +74,9 @@ ln -sf ../namelist.wps_wint namelist.wps
     - spri = Apr (4/1-30),  May(5/1-31), Jun (6/1-30)
     - summ = Jul (7/1-31), Aug (8/1-31cd ), Sep (9/1-30)
     - fall = Oct (10/1-31), Nov (11/1-30), Dec (12/1-31)
-
+5. Run ungrib in each seasonal directory:
+```
+cd run_summ
+./ungrib.exe  >&  ungrib_data.log
+```
 
