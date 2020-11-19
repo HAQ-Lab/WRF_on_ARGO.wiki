@@ -74,9 +74,18 @@ ln -sf ../namelist.wps_wint namelist.wps
     - spri = Apr (4/1-30),  May(5/1-31), Jun (6/1-30)
     - summ = Jul (7/1-31), Aug (8/1-31cd ), Sep (9/1-30)
     - fall = Oct (10/1-31), Nov (11/1-30), Dec (12/1-31)
-5. Run ungrib in each seasonal directory:
+5. Run ungrib in each seasonal directory. For example:
 ```
-cd run_summ
+cd run_wint
 ./ungrib.exe  >&  ungrib_data.log
 ```
+    Check that `ungrib_data.log` says "SUCCESSFUL COMPLETION OF UNGRIB" near the bottom of the file. 
+6. Clean up each directory:
+```
+cd run_wint
+rm GRIBFILE*
+mkdir GRIBOUT
+mv FILE\:* GRIBOUT
+```
+# Metgrid
 
