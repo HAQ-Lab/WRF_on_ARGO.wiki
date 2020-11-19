@@ -16,8 +16,22 @@ setenv NETCDF $DIR/netcdf
 DIR=~/lhennem/Build_WRF/LIBRARIES
 NETCDF=$DIR/netcdf
 ```
+## Download the input meteorological data.
+[Download the meteorological data.](https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
+
+In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (run_wint, run_spri, run_summ, and run_wint). Copy the namelist.wps file into the top level directory.
+
+```
+cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
+```
+
 ## Edit namelist.wps
 To add: information on group grid domains
+start_date = '2007-01-01_00:00:00', '2007-01-01_00:00:00', '2007-01-01_00:00:00',
+end_date   = '2007-12-31_21:00:00', '2007-12-31_21:00:00', '2007-12-31_21:00:00',
+interval_seconds = 10800,
+...
+geog_data_path = '/projects/HAQ_LAB/WRF_inputs/WPS_GEOG'
 
 # Geogrid
 Follow steps [here](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/GEOGRID/index.php)
@@ -27,10 +41,19 @@ This doesn't work for me.
 ```
 ncl util/plotgrids.ncl
 ```
+## Run Geogrid
+First, link in the geogrid executable and GEOGRID table.
+```
+ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/geogrid.exe geogrid.exe
+mkdir geogrid
+cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/geogrid/GEOGRID.TBL geogrid
+```
+Next, run Geogrid.
+```
+./geogrid.exe
+```
 
 # Ungrib
-[Download the meteorological data.](https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
-
 In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (run_wint, run_spri, run_summ, and run_wint). You'll need to run ungrib in each directory.
 1. Navigate to your WRF run directory that houses the 4 seasonal directories
 2. Link in the group ungrib.exe executable and Vtable into each seasonal directory and link link_grib.sh to the upper level:
@@ -64,7 +87,6 @@ cd ..
 ```
 4. Create a separate version of `namelist.wps` for each season, edit with the correct dates, and link to each directory. For example:
 ```
-cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
 cp namelist.wps namelist.wps_wint
 vi namelist.wps_wint
 cd run_wint
