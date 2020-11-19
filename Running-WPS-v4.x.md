@@ -30,7 +30,7 @@ ncl util/plotgrids.ncl
 # Ungrib
 [Download the meteorological data.](https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
 
-In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (wint, spri, summ, and wint). You'll need to run ungrib in each directory.
+In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (run_wint, run_spri, run_summ, and run_wint). You'll need to run ungrib in each directory.
 1. Navigate to your WRF run directory that houses the 4 seasonal directories
 2. Link in the group ungrib.exe executable and link_grib script into each :
 ```
@@ -47,13 +47,13 @@ ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NAR
 ```
 4. Run the link_grib for each season, for example:
 ```
-cd wint
+cd run_wint
 ../link_grib.csh merge/merged
-cd ../spir
+cd ../run_spir
 ../link_grib.csh merge/merged
-cd ../summ
+cd ../run_summ
 ../link_grib.csh merge/merged
-cd ../fall
+cd ../run_fall
 ../link_grib.csh merge/merged
 cd ..
 ```
@@ -62,7 +62,7 @@ cd ..
 cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
 cp namelist.wps namelist.wps_wint
 vi namelist.wps_wint
-ln -sf namelist.wps_wint wint/namelist.wps
+ln -sf namelist.wps_wint run_wint/namelist.wps
 ```
     The appropriate dates for each season are:
     - wint = Jan (1/1-31), Feb (2/1-28 or 2/1-29), Mar (3/1-31)
