@@ -28,7 +28,9 @@ ncl util/plotgrids.ncl
 ```
 
 # Ungrib
-Download the meteorological data.
+[Download the meteorological data.](https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
+
+In the download 
 
 ```
 pwd
