@@ -17,7 +17,7 @@ DIR=~/lhennem/Build_WRF/LIBRARIES
 NETCDF=$DIR/netcdf
 ```
 ## Download the input meteorological data.
-[Download the meteorological data.](https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
+[Download the meteorological data.](https://github.com/HAQ-Lab/data/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
 
 In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (run_wint, run_spri, run_summ, and run_wint). Copy the namelist.wps file into the top level directory.
 
@@ -32,7 +32,7 @@ start_date = '2007-01-01_00:00:00', '2007-01-01_00:00:00', '2007-01-01_00:00:00'
 end_date   = '2007-12-31_21:00:00', '2007-12-31_21:00:00', '2007-12-31_21:00:00',
 interval_seconds = 10800,
 ...
- geog_data_path = '/projects/HAQ_LAB/WRF_inputs/WPS_GEOG',
+ geog_data_path = '/projects/HAQ_LAB/data/WRF_inputs/WPS_GEOG',
  opt_output_from_geogrid_path = ‘/projects/HAQ_LAB/lhennem/runWRF/2017’,
 ...
  prefix = 'GRIBOUT/NARR',
