@@ -1,9 +1,9 @@
 # Step 1: directory structure
-First, check to see if the data you need is already downloaded by looking in `\projects\HAQ_LAB\WRF_inputs/NARR/<YEAR>`, where `<YEAR>` is the year you want to run. Consider that you'll want to download 12 days prior to your first model day for spin-up (e.g., for model runs beginning Jan. 1, download from Dec. 20 the previous year).
+First, check to see if the data you need is already downloaded by looking in `\projects\HAQ_LAB/data\WRF_inputs/NARR/<YEAR>`, where `<YEAR>` is the year you want to run. Consider that you'll want to download 12 days prior to your first model day for spin-up (e.g., for model runs beginning Jan. 1, download from Dec. 20 the previous year).
 
 If data for the year you want to run has not yet been downloaded, create the appropriate `<YEAR>` directory: 
 ```
-mkdir /projects/HAQ_LAB/WRF_inputs/NARR/<YEAR>
+mkdir /projects/HAQ_LAB/data/WRF_inputs/NARR/<YEAR>
 ```
 
 # Step 2: download data
@@ -21,7 +21,7 @@ Over America, we'll use [NARR data](https://rda.ucar.edu/datasets/ds608.0/). It'
     ```
 3. Download the data by navigating to the `<YEAR>` directory and running `./getNARRYYYYMM.csh YourPassword`, where `YourPassword` corresponds to your UCAR password.
 4. Untar the data using the `organize_NARR_tar.sh` script from this repository. 
-    1. Save the file to your <YEAR> directory (`/projects/HAQ_LAB/WRF_inputs/NARR/<YEAR>`) 
+    1. Save the file to your <YEAR> directory (`/projects/HAQ_LAB/data/WRF_inputs/NARR/<YEAR>`) 
     2. Edit the `work_dir` in the script to match <YEAR> directory
     3. Define a WRF run directory (`wrf_dir`) where you'll run WPS and WRF
     3. Run using `./organize_NARR_tar.sh`
