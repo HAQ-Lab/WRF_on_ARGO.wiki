@@ -13,6 +13,8 @@ Compiler choice : gfortran/gcc
     5. mpich 3.3.2
 
 
+
+
 login into argo cluster account using your id and password
 
 goto this directory  /projects/HAQ_LAB/mrasel using following command:
