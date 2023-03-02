@@ -25,5 +25,6 @@ Over America, we'll use [NARR data](https://rda.ucar.edu/datasets/ds608.0/). It'
     2. Edit the `work_dir` in the script to match <YEAR> directory
     3. Define a WRF run directory (`wrf_dir`) where you'll run WPS and WRF
     3. Run using `./organize_NARR_tar.sh`
-or just tape "for i in *.tar; do tar -xvf $i ; done" in terminal
 You should end up with seasonal directories full of the untarred raw files in your `wrf_dir`.
+
+Or just tape "for i in *.tar; do tar -xvf $i ; done" in terminal
