@@ -41,7 +41,11 @@ Note that this is a .csh script so run it using ./<name_of_script>.sh
 
 2) [Familiarize yourself with the data](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/data_fam.php)
 
-For example: go to WPS-4.2/util and use ./g2print.exe ../../GFS/15June_30July2017/20170615.nam.t06z.awphys00.tm00.grib2 
+For example:
+ 
+        cd WPS-4.2/util and use 
+        ./g2print.exe ../../GFS/15June_30July2017/20170615.nam.t06z.awphys00.tm00.grib2 
+
 3) Link the correct Vtable
 
          ln -sf ungrib/Variable_Tables/Vtable.NAM Vtable
